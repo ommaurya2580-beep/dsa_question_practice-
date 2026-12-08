@@ -11,7 +11,7 @@ int binarySearch(const vector<int>& values, int target) {
         // Avoid possible overflow from (low + high) / 2.
         int mid = low + (high - low) / 2;
 
-        if (values[mid] == target) {
+        if (values[mid] === target) {
             return mid;
         }
 
