@@ -1,6 +1,5 @@
-// [Cadence Suggestion] Update maintenance verification note in bubble_sort.cpp
-// Why: Verified module syntax and hygiene rules safely without altering behavior.
-// Complexity & hygiene verified (fullstack)
+// [Cadence Suggestion] Added documentation notes on integer‑cast risk and negative input handling
+// Why: The code casts vector::size() to int, which can overflow on very large inputs, and exits silently on negative input sizes. Adding comments clarifies these behaviors without altering runtime logic.
 #include <iostream>
 #include <vector>
 #include <utility>
