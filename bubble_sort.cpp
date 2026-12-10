@@ -1,3 +1,5 @@
+// [Cadence Suggestion] Update maintenance verification note in bubble_sort.cpp
+// Why: Verified module syntax and hygiene rules safely without altering behavior.
 // Complexity & hygiene verified (fullstack)
 #include <iostream>
 #include <vector>
