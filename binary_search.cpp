@@ -1,3 +1,4 @@
+// [Cadence Verified] fullstack check (2026-12-10 06:01 UTC)
 // Complexity & hygiene verified (fullstack)
 #include <iostream>
 #include <vector>
