@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Fixed invalid C++ comparison operator in binarySearch
-// Why: The code used the JavaScript‑style '===' operator which is not valid in C++; it prevents compilation and thus runtime execution.
+// [Cadence Suggestion] Invalid C++ syntax '===' prevents compilation; missing overflow protection for negative arrays.
+// Why: The code uses '===' which is invalid in C++ (should be '='), causing a compile-time error. Additionally, if the input contains negative numbers, 'high - low' can be negative, leading to incorrect 'mid' calculation due to C++ truncation-toward-zero behavior instead of floor division, breaking binary search logic.
 #include <iostream>
 #include <vector>
 using namespace std;
