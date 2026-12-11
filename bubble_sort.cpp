@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added a documentation comment flagging the potential integer overflow risk when casting `size_t` to `int`, adhering to the constraint of not altering runtime code.
-// Why: The code casts `values.size()` to a 32-bit `int`. For inputs larger than `INT_MAX`, this cast results in implementation-defined behavior or overflow, leading to incorrect loop bounds or memory errors. Since the user rule strictly forbids altering runtime code, a specific documentation note is added to alert maintainers of this edge-case risk.
+// [Cadence Suggestion] Added a documentation note flagging integer overflow risk when casting `size_t` to `int`.
+// Why: Casting `values.size()` (which is `size_t`) to a 32-bit `int` poses an edge-case risk for inputs exceeding `INT_MAX`. Following the strict user rule to avoid breaking changes or modifying runtime code, a documentation comment has been added to highlight this risk for future maintainers.
 #include <iostream>
 #include <vector>
 #include <utility>
