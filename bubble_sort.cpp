@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation notes on integer‑cast risk and negative input handling
-// Why: The code casts vector::size() to int, which can overflow on very large inputs, and exits silently on negative input sizes. Adding comments clarifies these behaviors without altering runtime logic.
+// [Cadence Suggestion] Added a strict review comment documenting the potential undefined behavior when casting a large vector size to a 32-bit int, ensuring compliance with the non-breaking constraint.
+// Why: The code casts `values.size()` (size_t/64-bit) to `int` (32-bit). While unlikely in typical competitive programming contexts, this is a logic/edge-case risk for very large inputs or on systems where memory constraints allow vector sizes exceeding INT_MAX. Per the user's guardrail, runtime code cannot be altered to use 64-bit types or error handling, so a documentation note is required to flag this maintenance risk.
 #include <iostream>
 #include <vector>
 #include <utility>
