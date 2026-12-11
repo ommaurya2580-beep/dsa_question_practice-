@@ -29,8 +29,8 @@ For each problem, include the problem link, approach, time complexity and space 
 
 <!-- cadence-audit:start -->
 ## Cadence Maintenance Notes
-### Automated Review: `bubble_sort.cpp`
-- **Summary:** Added documentation noting that `n` is stored as `int`, so very large inputs (beyond INT_MAX) or EOF after reading `n` may trigger silent early returns instead of sorting.
-- **Details:** Input size `n` is read as `int`. If `n` exceeds INT_MAX or if the stream fails mid-read, the program silently returns 0 without processing, and `vector<int> values(n)` can throw if `n` is unexpectedly huge. Existing code has comments about casting risk, but not about this silent-exit path from `main`. The rule demands helpful comments only and no runtime changes.
+### Automated Review: `binary_search.cpp`
+- **Summary:** No static bugs found in binary_search.cpp
+- **Details:** Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
 - **Applied Rule:** Only add helpful review comments or documentation notes; do not alter runtime code.
 <!-- cadence-audit:end -->
