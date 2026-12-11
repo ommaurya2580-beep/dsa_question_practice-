@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added a strict review comment documenting the potential undefined behavior when casting a large vector size to a 32-bit int, ensuring compliance with the non-breaking constraint.
-// Why: The code casts `values.size()` (size_t/64-bit) to `int` (32-bit). While unlikely in typical competitive programming contexts, this is a logic/edge-case risk for very large inputs or on systems where memory constraints allow vector sizes exceeding INT_MAX. Per the user's guardrail, runtime code cannot be altered to use 64-bit types or error handling, so a documentation note is required to flag this maintenance risk.
+// [Cadence Suggestion] Added a documentation comment flagging the potential integer overflow risk when casting `size_t` to `int`, adhering to the constraint of not altering runtime code.
+// Why: The code casts `values.size()` to a 32-bit `int`. For inputs larger than `INT_MAX`, this cast results in implementation-defined behavior or overflow, leading to incorrect loop bounds or memory errors. Since the user rule strictly forbids altering runtime code, a specific documentation note is added to alert maintainers of this edge-case risk.
 #include <iostream>
 #include <vector>
 #include <utility>
