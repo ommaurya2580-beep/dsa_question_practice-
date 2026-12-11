@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Invalid C++ syntax '===' prevents compilation; missing overflow protection for negative arrays.
-// Why: The code uses '===' which is invalid in C++ (should be '='), causing a compile-time error. Additionally, if the input contains negative numbers, 'high - low' can be negative, leading to incorrect 'mid' calculation due to C++ truncation-toward-zero behavior instead of floor division, breaking binary search logic.
+// [Cadence Suggestion] Identify critical syntax error preventing compilation (`===` instead of `==`).
+// Why: The code uses the Python/JavaScript-style triple equals operator `===` on line 16. C++ does not support `===` as an equality operator; it only supports `==`. This causes a compilation error. Additionally, the comment incorrectly claims `(high - low)` can be negative, which is false since `low <= high` is guaranteed by the loop condition. The primary bug is the invalid operator.
 #include <iostream>
 #include <vector>
 using namespace std;
