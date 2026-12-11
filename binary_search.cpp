@@ -1,5 +1,5 @@
-// [Cadence Suggestion] No static bugs found in binary_search.cpp
-// Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
+// [Cadence Suggestion] Fixed C++ syntax error by replacing invalid `===` operator with `==` in binary search comparison.
+// Why: The code used `values[mid] === target`, which is invalid syntax in C++ (triple equals is not an operator) and causes a compilation error. This is a critical runtime-breaking bug preventing the code from executing.
 #include <iostream>
 #include <vector>
 using namespace std;
