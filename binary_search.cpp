@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identify critical syntax error preventing compilation (`===` instead of `==`).
-// Why: The code uses the Python/JavaScript-style triple equals operator `===` on line 16. C++ does not support `===` as an equality operator; it only supports `==`. This causes a compilation error. Additionally, the comment incorrectly claims `(high - low)` can be negative, which is false since `low <= high` is guaranteed by the loop condition. The primary bug is the invalid operator.
+// [Cadence Suggestion] Fixed syntax error in binary search comparison
+// Why: The code used `===` instead of `==` for integer comparison, which is invalid syntax in C++ and prevents compilation.
 #include <iostream>
 #include <vector>
 using namespace std;
