@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Fixed C++ syntax error by replacing invalid `===` operator with `==` in binary search comparison.
-// Why: The code used `values[mid] === target`, which is invalid syntax in C++ (triple equals is not an operator) and causes a compilation error. This is a critical runtime-breaking bug preventing the code from executing.
+// [Cadence Suggestion] Fix compilation error by changing JavaScript triple-equals `===` to C++ equality operator `==`.
+// Why: The file contained `values[mid] === target`, which is invalid syntax in C++ and causes a compilation failure. Replaced with `==` to ensure the code compiles correctly while adhering strictly to non-breaking syntax correction.
 #include <iostream>
 #include <vector>
 using namespace std;
