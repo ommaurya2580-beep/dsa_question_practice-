@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified a potential integer overflow risk in `bubbleSort` where `values.size()` (type `size_t`) is cast to `int`. If the vector size exceeds `INT_MAX`, this cast results in undefined behavior or incorrect negative loop bounds, leading to out-of-bounds access. Per user constraints, only a documentation note was added to alert maintainers, without altering runtime logic.
-// Why: The function `bubbleSort` uses `static_cast<int>(values.size())`. While `vector::size()` returns `size_t` (unsigned), casting it to a signed `int` is unsafe if the container holds more than `INT_MAX` elements. In such edge cases, `n` becomes negative or incorrect, causing `end = n - 1` to be negative, which theoretically skips the loop or leads to undefined behavior depending on compiler optimizations and memory layout. Since the user strictly forbids altering runtime code, a comment has been added to highlight this maintenance risk.
+// [Cadence Suggestion] Added a documentation and review warning regarding the unsafe cast of `size_t` to `int` in `bubbleSort` without modifying runtime behavior.
+// Why: Casting `values.size()` (type `size_t`) to a signed `int` poses an integer overflow and undefined behavior risk if the vector size exceeds `INT_MAX`. Per user constraints prohibiting breaking changes and runtime code alterations, only documentation and comments are added to inform maintainers.
 #include <iostream>
 #include <vector>
 #include <utility>
