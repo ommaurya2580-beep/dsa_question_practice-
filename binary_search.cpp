@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Fix compilation error by replacing JavaScript-style triple equality operator with C++ operator.
-// Why: The code contained '===' which is invalid in C++ and causes a compilation failure. Replacing it with '==' resolves the issue without altering runtime logic.
+// [Cadence Suggestion] Fixed compilation error caused by invalid C++ operator '==='.
+// Why: The code used the JavaScript-style triple equality operator '===' in a C++ context, which is syntactically invalid and prevents compilation. Replacing it with '==' ensures the code compiles correctly while preserving the intended runtime logic for integer comparison.
 #include <iostream>
 #include <vector>
 using namespace std;
