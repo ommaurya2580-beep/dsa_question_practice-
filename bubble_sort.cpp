@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added a documentation warning regarding integer overflow risk when casting `size_t` to `int`.
-// Why: Casting `values.size()` (an unsigned `size_t`) to a signed `int` poses an edge-case risk of silent truncation or undefined behavior if the vector size exceeds `INT_MAX`. Per the strict guardrails forbidding runtime code alterations, documentation was added instead.
+// [Cadence Suggestion] Added a documentation note regarding the theoretical risk of integer overflow/truncation when casting `size_t` to `int`.
+// Why: The existing code casts `values.size()` (an unsigned `size_t`) to a signed `int`. While this is safe for the given input constraints (standard competitive programming limits), it is a potential source of undefined behavior or silent truncation if the vector were to grow beyond `INT_MAX`. Per the strict guardrail prohibiting runtime code alterations, a documentation comment was added to explicitly flag this edge-case risk for future maintainers.
 #include <iostream>
 #include <vector>
 #include <utility>
