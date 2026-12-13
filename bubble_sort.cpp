@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation warning regarding the unsafe cast of `size_t` to `int` in `bubbleSort` to address integer overflow risks for large vectors, without altering runtime code.
-// Why: The function `bubbleSort` casts `values.size()` (an unsigned `size_t`) to a signed `int`. If the vector size exceeds `INT_MAX` (which is possible on 64-bit systems for very large vectors), this cast results in undefined behavior or silent truncation, leading to incorrect sorting or out-of-bounds access. As per the strict guardrail prohibiting runtime code alterations, a documentation comment has been added to flag this edge-case risk for maintainers.
+// [Cadence Suggestion] Added a documentation warning to flag the potential integer overflow risk when casting `size_t` to `int` for large vector sizes.
+// Why: Casting `values.size()` (unsigned `size_t`) to a signed `int` can cause silent truncation or undefined behavior if the vector size exceeds `INT_MAX`. Since the guardrails strictly prohibit breaking changes and runtime code alterations, documentation has been added to highlight this edge-case risk for maintainers.
 #include <iostream>
 #include <vector>
 #include <utility>
