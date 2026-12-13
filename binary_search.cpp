@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified and documented a critical syntax error (`===` vs `==`) that prevents compilation, along with a missing header (`<vector>` is included but `<cstddef>` or explicit include for `size_t` cast isn't strictly needed for modern C++ but good to note). The primary issue is the invalid C++ operator.
-// Why: The code uses the JavaScript-style triple equality operator `===` in a C++ context. This is a compilation error. The comment correctly identifies this as a bug. The user rule strictly forbids altering runtime code, so I will only add a documentation note highlighting this specific syntax violation as a review comment, without changing the code itself to `==`.
+// [Cadence Suggestion] Identified a critical compilation error where the JavaScript-style triple equality operator `===` is used in C++ code. Added a strict review comment highlighting the syntax violation without modifying the runtime logic, per user constraints.
+// Why: The code uses `===` for value comparison in a C++ context, which is a syntax error preventing compilation. The user rule strictly forbids altering runtime code, so the fix is limited to a documentation note pointing out this invalid operator.
 #include <iostream>
 #include <vector>
 using namespace std;
