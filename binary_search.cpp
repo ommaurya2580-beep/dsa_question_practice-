@@ -1,5 +1,5 @@
-// [Cadence Suggestion] The code contains a syntax error in the `binarySearch` function where the C++ operator `==` is incorrectly replaced with the JavaScript-style triple equality operator `===`. This will cause a compilation error.
-// Why: The line `if (values[mid] === target)` uses the JavaScript-specific operator `===`, which is not valid in C++. This prevents the code from compiling. It should be `==` for integer comparison.
+// [Cadence Suggestion] Identified and documented a critical syntax error (`===` vs `==`) that prevents compilation, along with a missing header (`<vector>` is included but `<cstddef>` or explicit include for `size_t` cast isn't strictly needed for modern C++ but good to note). The primary issue is the invalid C++ operator.
+// Why: The code uses the JavaScript-style triple equality operator `===` in a C++ context. This is a compilation error. The comment correctly identifies this as a bug. The user rule strictly forbids altering runtime code, so I will only add a documentation note highlighting this specific syntax violation as a review comment, without changing the code itself to `==`.
 #include <iostream>
 #include <vector>
 using namespace std;
