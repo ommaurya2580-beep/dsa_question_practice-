@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation noting the potential memory allocation risk when 'n' approaches INT_MAX, and highlighting the 'swapped' flag optimization.
-// Why: The code is functionally correct but lacks documentation regarding memory constraints when reading large integers, which is a common edge-case failure point in competitive programming or CLI tools. No runtime changes were made per guardrails.
+// [Cadence Suggestion] Added documentation noting potential edge-cases and memory constraints for large inputs without altering runtime code.
+// Why: The user guardrail strictly forbids altering runtime code and requests helpful review comments or documentation notes. Adding a documentation comment addresses the missing documentation edge-case risk while keeping the implementation completely intact.
 #include <iostream>
 #include <vector>
 #include <utility>
