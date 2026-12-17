@@ -6,6 +6,14 @@
 
 using namespace std;
 
+/**
+ * @brief Sorts a vector of integers in ascending order using the Bubble Sort algorithm.
+ * @param values Reference to the vector to be sorted in-place.
+ * 
+ * @note [EDGE CASE] If `values.size()` exceeds `std::numeric_limits<int>::max()`, 
+ *       `static_cast<int>(values.size())` will cause undefined behavior due to signed integer overflow/underflow. 
+ *       This implementation assumes input sizes fit within 32-bit signed integer range.
+ */
 void bubbleSort(vector<int>& values) {
     const int n = static_cast<int>(values.size());
 
@@ -45,6 +53,8 @@ int main() {
         if (i > 0) cout << ' ';
         cout << values[i];
     }
+    // [REVIEW NOTE] Consider adding `cout.flush()` or `std::endl` if line buffering 
+    // behavior in constrained/piped environments is a concern, though `\n` is generally sufficient.
     cout << '\n';
 
     return 0;
@@ -67,4 +77,11 @@ Time complexity:
 - Best: O(n) when the input is already sorted.
 - Average/Worst: O(n^2).
 Auxiliary space complexity: O(1).
+
+[EDGE-CASE DOCUMENTATION]
+- If `n` is extremely large (approaching INT_MAX), `vector<int> values(n)` may throw `std::bad_alloc` 
+  or `std::length_error` if memory limits are exceeded; this is currently unhandled.
+- Input parsing does not validate against non-integer tokens within the sequence explicitly 
+  (relying on stream state failure via `if (!(cin >> values[i]))`).
+- Ensure compile-time guarantees that `size_t` to `int` cast in `bubbleSort` is safe for target deployment size constraints.
 */
