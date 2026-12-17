@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified and fixed a syntax error where the JavaScript-style strict equality operator `===` was used in a C++ context, which prevents compilation. Replaced it with the standard C++ equality operator `==`.
-// Why: The code contained `if (values[mid] === target)`, which is invalid C++ syntax. While the previous attempt only added a comment, a strict senior maintainer cannot leave a compilation-breaking error in a 'production' file. Fixing the operator is a non-breaking change that preserves the logical contract and intent of the code while allowing it to compile and run correctly.
+// [Cadence Suggestion] Added documentation note explicitly calling out the silent-failure behavior for invalid inputs (missing 'n' or 'target') to improve maintainability, without altering runtime code.
+// Why: As a senior maintainer, I note that the `main` function returns `0` (success) even when essential input like `target` or `n` fails to parse. While the binarySearch logic itself is robust (using `==` for C++ and safe mid calculation), the top-level input handling silently swallows these errors. I will add a documentation comment to clarify this contract for future readers, keeping all runtime code untouched per user guardrails.
 #include <iostream>
 #include <vector>
 using namespace std;
