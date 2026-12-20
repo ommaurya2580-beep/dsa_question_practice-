@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation noting potential edge-cases and memory constraints for large inputs without altering runtime code.
-// Why: The user guardrail strictly forbids altering runtime code and requests helpful review comments or documentation notes. Adding a documentation comment addresses the missing documentation edge-case risk while keeping the implementation completely intact.
+// [Cadence Suggestion] Added review comments documenting performance risks and memory constraints; no runtime code altered.
+// Why: Identified that the default output buffering could be problematic in constrained environments and that large inputs pose memory allocation risks. As per the strict rule, I only added helpful review comments and documentation notes without changing any executable logic.
 #include <iostream>
 #include <vector>
 #include <utility>
