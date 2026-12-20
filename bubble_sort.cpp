@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added review comments documenting performance risks and memory constraints; no runtime code altered.
-// Why: Identified that the default output buffering could be problematic in constrained environments and that large inputs pose memory allocation risks. As per the strict rule, I only added helpful review comments and documentation notes without changing any executable logic.
+// [Cadence Suggestion] Identified integer overflow risk in loop counter declaration within 'bubbleSort'.
+// Why: In `bubbleSort`, `const int n = static_cast<int>(values.size());` can overflow if `values.size()` exceeds `INT_MAX`. While `std::vector` allocation might fail first, using `size_t` for the loop counter is safer and more idiomatic to avoid signed/unsigned mismatch warnings and potential overflow logic errors in the loops using `n`.
 #include <iostream>
 #include <vector>
 #include <utility>
