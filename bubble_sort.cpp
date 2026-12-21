@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Reviewed bubble_sort.cpp for logic and safety issues. Identified a potential integer overflow risk in the `bubbleSort` function due to casting `size_t` to `int`. Added a critical documentation warning to the function signature to highlight this limitation and ensure developers are aware of the constraint, without altering any runtime code.
-// Why: The function `bubbleSort` casts `values.size()` (type `size_t`) to `int`. If the vector size exceeds `INT_MAX`, this cast results in undefined behavior or incorrect loop bounds. While the current `main` function limits input size via `int n`, the utility function itself is not safe for large inputs if reused. Per the strict rule to only add helpful review comments or documentation notes without altering runtime code, a detailed `@note` was added to the Doxygen comment block to document this edge case and risk.
+// [Cadence Suggestion] Added a documentation warning about potential signed integer overflow in the `bubbleSort` function due to casting `size_t` to `int`. No runtime code was changed.
+// Why: The function `bubbleSort` casts `values.size()` (a `size_t`) to `int`. This is unsafe for vectors with more than `INT_MAX` elements, as it leads to undefined behavior or incorrect loop bounds. The user rule strictly forbids altering runtime code, so only a `@note` in the Doxygen comment was added to document this limitation.
 #include <iostream>
 #include <vector>
 #include <utility>
