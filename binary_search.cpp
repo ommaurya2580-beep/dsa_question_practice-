@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Documentation added to clarify the implicit handling of empty vectors and the signed/unsigned comparison nuance, which are not explicitly stated in the code comments.
-// Why: The code uses `static_cast<int>(values.size()) - 1` to initialize `high`. If `values.size()` is 0, `high` becomes -1. While `int low = 0` ensures the loop `while (low <= high)` does not execute (avoiding unsigned underflow issues), this reliance on signed arithmetic to handle the empty case is a subtle edge case. Documenting this behavior helps maintainers understand why `high` can be negative and prevents refactoring that might switch to unsigned types or different boundary logic which could break this specific edge case.
+// [Cadence Suggestion] Added documentation clarifying the signed integer conversion for edge cases with empty/very large input.
+// Why: The implementation uses `static_cast<int>(values.size())`, which relies on the platform's `int` being large enough to hold the vector size. While safe for typical competitive programming inputs, it is a latent risk if the vector size exceeds `INT_MAX`. Adding a documentation note alerts maintainers to this dependency without altering the runtime logic or breaking any existing contracts.
 #include <iostream>
 #include <vector>
 using namespace std;
