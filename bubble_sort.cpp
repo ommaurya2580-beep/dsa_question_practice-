@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified integer overflow risk in loop counter declaration within 'bubbleSort'.
-// Why: In `bubbleSort`, `const int n = static_cast<int>(values.size());` can overflow if `values.size()` exceeds `INT_MAX`. While `std::vector` allocation might fail first, using `size_t` for the loop counter is safer and more idiomatic to avoid signed/unsigned mismatch warnings and potential overflow logic errors in the loops using `n`.
+// [Cadence Suggestion] Identified potential signed/unsigned comparison warning and logic risk in `bubbleSort` due to casting `size_t` to `int`. Added a defensive review comment warning about the assumption of small vector sizes and suggesting `size_t` usage for future-proofing, without altering runtime logic.
+// Why: The function `bubbleSort` casts `values.size()` (a `size_t`) to `int`. If the vector size exceeds `INT_MAX`, this results in undefined behavior or incorrect loop bounds. While `main` limits input size, the utility function itself lacks safety for large inputs. Per user rules, no code changes are made, but a critical documentation note is added to the function signature.
 #include <iostream>
 #include <vector>
 #include <utility>
