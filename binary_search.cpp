@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation clarifying the signed integer conversion for edge cases with empty/very large input.
-// Why: The implementation uses `static_cast<int>(values.size())`, which relies on the platform's `int` being large enough to hold the vector size. While safe for typical competitive programming inputs, it is a latent risk if the vector size exceeds `INT_MAX`. Adding a documentation note alerts maintainers to this dependency without altering the runtime logic or breaking any existing contracts.
+// [Cadence Suggestion] Added documentation regarding integer overflow risks in `low = mid + 1` and empty buffer handling.
+// Why: The calculation `low = mid + 1` can theoretically cause signed integer overflow if the array size is extremely large (around 2^31-1 elements, causing mid to approach INT_MAX). Additionally, if `n` is 0, the loop `for (int i = 0; i < n; ++i)` is safe, but `high = static_cast<int>(values.size()) - 1` results in -1, which is handled correctly by the `while (low <= high)` condition. However, the behavior with extreme values or negative `n` (though checked, valid integer overflow in input constraint) should be noted for maintainers to ensure bounds are safe for production-scale memory limits.
 #include <iostream>
 #include <vector>
 using namespace std;
