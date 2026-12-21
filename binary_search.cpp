@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added clarifying documentation to binarySearch function regarding boundary conditions and empty vector handling.
-// Why: The implementation relies on signed-unsigned casting and arithmetic to handle empty vectors (size 0 resulting in high = -1). While functionally correct in C++, this implicit contract is undocumented, posing a maintainability and edge-case risk. Adding documentation ensures future modifications do not inadvertently break this behavior.
+// [Cadence Suggestion] Documentation added to clarify the implicit handling of empty vectors and the signed/unsigned comparison nuance, which are not explicitly stated in the code comments.
+// Why: The code uses `static_cast<int>(values.size()) - 1` to initialize `high`. If `values.size()` is 0, `high` becomes -1. While `int low = 0` ensures the loop `while (low <= high)` does not execute (avoiding unsigned underflow issues), this reliance on signed arithmetic to handle the empty case is a subtle edge case. Documenting this behavior helps maintainers understand why `high` can be negative and prevents refactoring that might switch to unsigned types or different boundary logic which could break this specific edge case.
 #include <iostream>
 #include <vector>
 using namespace std;
