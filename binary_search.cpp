@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation regarding integer overflow risks in `low = mid + 1` and empty buffer handling.
-// Why: The calculation `low = mid + 1` can theoretically cause signed integer overflow if the array size is extremely large (around 2^31-1 elements, causing mid to approach INT_MAX). Additionally, if `n` is 0, the loop `for (int i = 0; i < n; ++i)` is safe, but `high = static_cast<int>(values.size()) - 1` results in -1, which is handled correctly by the `while (low <= high)` condition. However, the behavior with extreme values or negative `n` (though checked, valid integer overflow in input constraint) should be noted for maintainers to ensure bounds are safe for production-scale memory limits.
+// [Cadence Suggestion] Added documentation clarifying the precision loss risk when casting `values.size()` (size_t) to `int` for the `high` pointer initialization, which can cause unexpected behavior or undefined behavior on platforms where `size_t` exceeds `INT_MAX`.
+// Why: The variable `high` is initialized as `static_cast<int>(values.size()) - 1`. If the vector size exceeds `INT_MAX` (approximately 2.1 billion elements), the cast to `int` results in implementation-defined behavior or signed integer overflow depending on the platform, leading to incorrect search bounds or crash. This is a critical edge-case risk for production-scale memory limits that should be documented for maintainers.
 #include <iostream>
 #include <vector>
 using namespace std;
