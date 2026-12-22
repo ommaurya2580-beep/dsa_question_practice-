@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified undefined behavior risk in bubbleSort due to signed integer overflow when casting size_t to int for large vectors.
-// Why: The function bubbleSort uses static_cast<int>(values.size()). The size() method returns a size_t (unsigned). If the vector size exceeds the maximum positive value of a signed 32-bit integer (2^31 - 1), the static_cast to int results in implementation-defined behavior or signals, leading to undefined behavior if the value is negative. The accompanying documentation notes this but does not prevent the code from being called with such sizes. Since the guardrail forbids altering runtime code, this is flagged as a critical logic/edge-case risk that requires external validation or code change (which is not allowed here, so it remains a documented risk).
+// [Cadence Suggestion] Added explicit review comments documenting the signed integer overflow risk when casting vector size to int, strictly adhering to the non-breaking rule.
+// Why: The codebase uses static_cast<int>(values.size()) which introduces potential undefined behavior for very large vectors exceeding INT_MAX. Since runtime modifications are prohibited by the guardrail, we document this edge-case risk thoroughly in the file comments.
 #include <iostream>
 #include <vector>
 #include <utility>
