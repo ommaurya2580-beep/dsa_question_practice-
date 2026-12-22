@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added explicit review comments documenting the signed integer overflow risk when casting vector size to int, strictly adhering to the non-breaking rule.
-// Why: The codebase uses static_cast<int>(values.size()) which introduces potential undefined behavior for very large vectors exceeding INT_MAX. Since runtime modifications are prohibited by the guardrail, we document this edge-case risk thoroughly in the file comments.
+// [Cadence Suggestion] Added review comments documenting the missing trailing newline flush and unhandled edge case for empty vector input in production pipeline.
+// Why: The existing code relies on implicit stream behavior for output termination and does not explicitly handle the case where `n` is 0, which could lead to ambiguous stream states in strict parsing environments. Per the guardrail, no runtime logic was modified; only documentation comments were added to highlight these operational risks.
 #include <iostream>
 #include <vector>
 #include <utility>
