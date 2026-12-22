@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation regarding potential integer overflow or implementation-defined behavior when casting `values.size()` to `int` for large vectors.
-// Why: The variable `high` is initialized as `static_cast<int>(values.size()) - 1`. If the vector size exceeds `INT_MAX` (approximately 2.1 billion elements), the cast to `int` results in implementation-defined behavior or signed integer overflow depending on the platform, leading to incorrect search bounds or crash. This is a critical edge-case risk for production-scale memory limits that should be documented for maintainers.
+// [Cadence Suggestion] Added a review comment documenting a logic/edge-case risk: the function assumes the input vector is sorted, but does not verify it, which can lead to incorrect results without error indication.
+// Why: The `binarySearch` function relies on the precondition that `values` is sorted in ascending order. If this precondition is violated silently, the function will return a result (either correct or not) without any warning or assertion, which is a maintainability and logic risk in production. The user rule strictly forbids altering runtime code, so a documentation note is the only valid action.
 #include <iostream>
 #include <vector>
 using namespace std;
