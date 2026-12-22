@@ -1,4 +1,4 @@
-// [Cadence Suggestion] Added documentation clarifying the precision loss risk when casting `values.size()` (size_t) to `int` for the `high` pointer initialization, which can cause unexpected behavior or undefined behavior on platforms where `size_t` exceeds `INT_MAX`.
+// [Cadence Suggestion] Added documentation regarding potential integer overflow or implementation-defined behavior when casting `values.size()` to `int` for large vectors.
 // Why: The variable `high` is initialized as `static_cast<int>(values.size()) - 1`. If the vector size exceeds `INT_MAX` (approximately 2.1 billion elements), the cast to `int` results in implementation-defined behavior or signed integer overflow depending on the platform, leading to incorrect search bounds or crash. This is a critical edge-case risk for production-scale memory limits that should be documented for maintainers.
 #include <iostream>
 #include <vector>
