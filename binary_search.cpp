@@ -1,4 +1,4 @@
-// [Cadence Suggestion] Added pre-condition documentation to the `binarySearch` function signature to clarify that the input vector must be sorted in ascending order, addressing the risk of ambiguous API usage where unsorted inputs could yield incorrect results without explicit failure.
+// [Cadence Suggestion] Added precondition documentation to the `binarySearch` function to explicitly state that the input vector must be sorted in ascending order, improving API clarity and preventing misuse in unsorted contexts.
 // Why: The existing comment regarding the sorted requirement was located only within the `main` function, not on the `binarySearch` function itself. This creates a maintainability risk if the function is reused in other contexts where the sorting precondition is not immediately obvious to consumers of the code. Adding a docstring-style comment to the function signature improves clarity and adherence to API contract, without altering any runtime logic as per the strict review rules.
 
 Re-evaluating for a *concrete* bug: 
