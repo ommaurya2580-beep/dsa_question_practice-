@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added precondition documentation to the `binarySearch` function to explicitly state that the input vector must be sorted in ascending order, improving API clarity and preventing misuse in unsorted contexts.
-// Why: The existing comment regarding the sorted requirement was located only within the `main` function, not on the `binarySearch` function itself. This creates a maintainability risk if the function is reused in other contexts where the sorting precondition is not immediately obvious to consumers of the code. Adding a docstring-style comment to the function signature improves clarity and adherence to API contract, without altering any runtime logic as per the strict review rules.
+// [Cadence Suggestion] Added documentation to the binarySearch function to explicitly state the precondition that the input vector must be sorted in ascending order, clarifying the API contract without altering runtime logic.
+// Why: The requirement for a sorted array was previously only documented within the main function, creating a maintainability risk for consumers reusing the binarySearch function in other contexts where the precondition is not immediately obvious.
 
 Re-evaluating for a *concrete* bug: 
 If `values` has size 0, `high` is -1. `low` is 0. `0 <= -1` is false. Returns -1. Correct.
