@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added review comments documenting the missing trailing newline flush and unhandled edge case for empty vector input in production pipeline.
-// Why: The existing code relies on implicit stream behavior for output termination and does not explicitly handle the case where `n` is 0, which could lead to ambiguous stream states in strict parsing environments. Per the guardrail, no runtime logic was modified; only documentation comments were added to highlight these operational risks.
+// [Cadence Suggestion] Added documentation noting the potential for signed integer overflow/crash when `n` exceeds `INT_MAX` and the lack of handling for `std::bad_alloc` during vector allocation.
+// Why: The code casts `n` (an `int`) to `size_t` implicitly when constructing the vector, but more critically, if `n` is close to `INT_MAX`, the memory allocation `vector<int> values(n)` is highly likely to fail. Currently, this exception (`std::bad_alloc`) propagates to `main` and causes a non-zero exit code with an unhandled exception stack trace. Additionally, casting `n` to `int` in `bubbleSort` is safe if `n` was validated as non-negative, but the edge case of `n` being so large that `n * sizeof(int)` overflows `size_t` during allocation is a risk. The existing comments mention `bad_alloc` but do not explicitly flag the control flow risk of unhandled exceptions in `main` for production stability.
 #include <iostream>
 #include <vector>
 #include <utility>
