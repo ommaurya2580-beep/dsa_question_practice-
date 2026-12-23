@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added a specific review comment warning about the performance implications of unoptimized I/O operations (std::cin/std::cout) for large inputs, and noted the risk of unhandled exceptions in production contexts.
-// Why: The user strictly forbids altering runtime code. I identified that while documented in the previous comments, the lack of `ios::sync_with_stdio(false)` and `cin.tie(nullptr)` is a significant performance risk for competitive programming or high-volume data sorting tasks. Additionally, the unhandled `std::bad_alloc` remains a production stability risk. I added a new comment block highlighting these runtime and performance concerns without modifying any logic or including statements.
+// [Cadence Suggestion] Added review comments detailing performance risks related to unoptimized I/O synchronization and exception handling stability.
+// Why: The code lacks `std::ios::sync_with_stdio(false)` and `std::cin.tie(nullptr)`, which poses a performance risk for large inputs. Additionally, `std::bad_alloc` from vector allocation is unhandled, representing a stability risk in production contexts. As per strict rules, these were addressed via documentation comments only.
 #include <iostream>
 #include <vector>
 #include <utility>
