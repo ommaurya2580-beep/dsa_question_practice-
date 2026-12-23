@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added review comments detailing performance risks related to unoptimized I/O synchronization and exception handling stability.
-// Why: The code lacks `std::ios::sync_with_stdio(false)` and `std::cin.tie(nullptr)`, which poses a performance risk for large inputs. Additionally, `std::bad_alloc` from vector allocation is unhandled, representing a stability risk in production contexts. As per strict rules, these were addressed via documentation comments only.
+// [Cadence Suggestion] Identified a specific edge-case and stability risk in `main()`: reading `n` into a signed `int` does not prevent values exceeding `INT_MAX` (undefined behavior for `cin`) or reasonable vector limits, leading to potential `std::length_error` or memory exhaustion before `bubbleSort` is even called. No runtime code was altered per guardrails.
+// Why: The input validation only checks `n < 0`. It does not guard against `n` being unreasonably large (e.g., `n = 2147483647`). Allocating a vector of that size will almost certainly throw `std::length_error` or `std::bad_alloc`, which are not caught in `main()`, causing the program to terminate with a non-zero exit code or crash. Adding a documentation comment explicitly stating this risk and the assumption that inputs are within safe allocation bounds improves maintainability without changing runtime logic.
 #include <iostream>
 #include <vector>
 #include <utility>
