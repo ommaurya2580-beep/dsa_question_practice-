@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified a missing upper-bound check for input `n` leading to potential memory exhaustion or `std::bad_alloc`. Added a documentation comment to highlight this risk as per guardrails forbidding runtime code changes.
-// Why: The variable `n` is an `int`. While `n < 0` is checked, there is no limit on how large `n` can be. An attacker or user providing a value close to `INT_MAX` will trigger an attempt to allocate a massive `std::vector`, causing a crash or undefined behavior before the program even starts sorting. Since modifying runtime code is prohibited, a review comment is added to flag this production risk.
+// [Cadence Suggestion] Added a production review comment warning about unconstrained input `n` allocation risk leading to `std::bad_alloc`, complying strictly with the rule to not alter runtime code.
+// Why: The variable `n` is read directly from standard input without an upper bound check. Providing a value near `INT_MAX` forces an allocation attempt for a massive vector, risking memory exhaustion. Per instructions, runtime code must not be modified, so documentation and review notes are added instead.
 #include <iostream>
 #include <vector>
 #include <utility>
