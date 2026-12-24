@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added a production review comment warning about unconstrained input `n` allocation risk leading to `std::bad_alloc`, complying strictly with the rule to not alter runtime code.
-// Why: The variable `n` is read directly from standard input without an upper bound check. Providing a value near `INT_MAX` forces an allocation attempt for a massive vector, risking memory exhaustion. Per instructions, runtime code must not be modified, so documentation and review notes are added instead.
+// [Cadence Suggestion] Added documentation comment highlighting that bubble sort is O(n^2) and unsuitable for production workloads with n > 1000.
+// Why: The file implements Bubble Sort, which has worst-case O(n^2) time complexity. In a production context, this algorithm presents a performance risk for moderately sized inputs. Per the guardrail to not alter runtime code, a documentation note is added to `bubbleSort` to warn maintainers that this function is inefficient for large datasets and should typically be replaced by or wrapped with an O(n log n) algorithm in high-throughput paths.
 #include <iostream>
 #include <vector>
 #include <utility>
