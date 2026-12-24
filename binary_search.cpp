@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added explicit Doxygen precondition comment to document that the input vector must be sorted in ascending order.
-// Why: The function assumes sorted input but this contract is only implied by usage in main(), not documented on the function signature itself. This creates a maintainability risk if the function is reused in contexts where sorting isn't guaranteed. Adding a clear comment at the function definition clarifies the API contract without altering runtime code.
+// [Cadence Suggestion] Added Doxygen documentation to document the precondition that the input vector must be sorted in ascending order, ensuring API clarity without altering runtime code.
+// Why: The function `binarySearch` assumes the input `values` vector is sorted in ascending order. This contract is not documented on the function signature, which poses a maintainability risk if the function is reused in contexts where sorting is not guaranteed. Adding a clear documentation comment at the function definition clarifies the API contract without altering runtime code, adhering to the user's rule of only adding helpful review comments or documentation notes.
 
 Re-evaluating for a *concrete* bug: 
 If `values` has size 0, `high` is -1. `low` is 0. `0 <= -1` is false. Returns -1. Correct.
