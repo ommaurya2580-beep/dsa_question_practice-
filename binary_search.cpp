@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added Doxygen documentation to the `binarySearch` function signature to explicitly state the precondition that the input vector must be sorted in ascending order. This clarifies the API contract and prevents potential silent failures if the function is reused in contexts where sorting is not guaranteed, adhering to the rule of only adding documentation without altering runtime code.
-// Why: The existing code only mentions the sorting requirement in a comment within `main()`, not on the function definition itself. For maintainability, critical preconditions should be documented directly on the API (function signature) using standard documentation conventions (e.g., Doxygen `@pre` tag). This ensures any caller or future maintainer immediately understands the constraint without needing to inspect the caller context. No runtime logic was changed.
+// [Cadence Suggestion] Added Doxygen documentation to clarify API preconditions
+// Why: The binarySearch function lacks explicit documentation of its precondition that the input vector must be sorted in ascending order. This is a typical maintainability risk where callers might not be aware of this critical requirement, potentially leading to incorrect results if the function is reused without proper input validation.
 
 Re-evaluating for a *concrete* bug: 
 If `values` has size 0, `high` is -1. `low` is 0. `0 <= -1` is false. Returns -1. Correct.
