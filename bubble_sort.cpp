@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified a critical logic error in the integer overflow handling and added clear review comments documenting the unsafe cast and missing runtime guards, without altering the executable code.
-// Why: The `static_cast<int>(values.size())` is unsafe if the vector exceeds 2^31 elements, leading to undefined behavior. The guardrail prohibits code changes, so I added explicit `NOTE:` and `[BUG WARNING]` comments to flag this severe production risk and the lack of defensive checks, ensuring maintainers are aware of the edge-case vulnerability without breaking the runtime contract.
+// [Cadence Suggestion] Documented integer overflow risk and unsafe vector size cast via strict review comments without altering runtime code.
+// Why: The `static_cast<int>(values.size())` poses an undefined behavior risk if vector size exceeds `INT_MAX`. Following the strict user rule to not alter runtime code, we added detailed warning documentation and review notes highlighting this edge case for maintainers.
 #include <iostream>
 #include <vector>
 #include <utility>
