@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added explicit review comments documenting integer overflow risks and memory allocation edge-cases without altering runtime code.
-// Why: The vector size cast `static_cast<int>(values.size())` and memory allocation for large `n` pose potential undefined behavior or allocation failures if unchecked. Adhering strictly to the user rule to avoid altering runtime code, comprehensive documentation and code review comments were added instead.
+// [Cadence Suggestion] Added comprehensive code review comments documenting signed integer overflow risks during size casting and memory allocation safety edge cases, strictly obeying the directive to not alter runtime code.
+// Why: Casting `values.size()` (size_t) to a signed `int` poses an edge-case risk if the vector size exceeds `std::numeric_limits<int>::max()`. Additionally, unchecked large inputs to `vector<int> values(n)` can cause `std::bad_alloc`. In compliance with the strict user rule forbidding runtime code alterations, only documentation and review comments were added.
 #include <iostream>
 #include <vector>
 #include <utility>
