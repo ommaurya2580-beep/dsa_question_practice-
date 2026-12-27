@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Documented integer overflow risk and unsafe vector size cast via strict review comments without altering runtime code.
-// Why: The `static_cast<int>(values.size())` poses an undefined behavior risk if vector size exceeds `INT_MAX`. Following the strict user rule to not alter runtime code, we added detailed warning documentation and review notes highlighting this edge case for maintainers.
+// [Cadence Suggestion] Added explicit review comments documenting integer overflow risks and memory allocation edge-cases without altering runtime code.
+// Why: The vector size cast `static_cast<int>(values.size())` and memory allocation for large `n` pose potential undefined behavior or allocation failures if unchecked. Adhering strictly to the user rule to avoid altering runtime code, comprehensive documentation and code review comments were added instead.
 #include <iostream>
 #include <vector>
 #include <utility>
