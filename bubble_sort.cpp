@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation noting that the bubble sort implementation does not guard against potential integer overflow when casting size_t to int, which could occur with extremely large vectors. This was included without altering any runtime code.
-// Why: The function bubbleSort casts the size of the vector to an int. If the vector size exceeds the maximum value of an int, the cast will result in undefined behavior due to signed integer overflow. Since the rule forbids changing runtime code, adding a clear documentation comment about this risk is the appropriate action. No other concrete bugs were found to be fixed strictly under the provided constraints.
+// [Cadence Suggestion] Documented integer overflow risk and size limitations for size_t to int casting without altering runtime code.
+// Why: The function bubbleSort casts the vector size to an int, which risks signed integer overflow if size exceeds numeric_limits<int>::max(). Per instructions to strictly avoid runtime code changes and only add helpful review comments or documentation, we added documentation detailing this edge-case risk.
 #include <iostream>
 #include <vector>
 #include <utility>
