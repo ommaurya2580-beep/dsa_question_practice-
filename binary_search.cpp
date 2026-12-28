@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added Doxygen-style documentation to explicitly document the required precondition that the input vector must be sorted, preventing misuse as per code maintenance guidelines.
-// Why: The binarySearch function assumes a sorted array without stating this precondition in its interface documentation, posing a logic/maintainability risk if misused elsewhere.
+// [Cadence Suggestion] Added missing Doxygen-style documentation to the binarySearch function to explicitly document preconditions and prevent misuse.
+// Why: The binarySearch function lacks interface documentation specifying the mandatory precondition that the input vector must be sorted in ascending order, which is a logic/maintainability risk.
 
 Re-evaluating for a *concrete* bug: 
 If `values` has size 0, `high` is -1. `low` is 0. `0 <= -1` is false. Returns -1. Correct.
