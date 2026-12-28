@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added review comments documenting potential integer overflow risks during size casting and memory allocation edge cases without altering runtime logic.
-// Why: The code casts `values.size()` (size_t) to `int`, which poses a risk if the vector size exceeds the maximum value of a signed integer. Additionally, unhandled memory allocation exceptions for very large inputs are a potential stability issue in production environments. Per the strict user rule, only documentation and review comments were added.
+// [Cadence Suggestion] Added documentation noting that the bubble sort implementation does not guard against potential integer overflow when casting size_t to int, which could occur with extremely large vectors. This was included without altering any runtime code.
+// Why: The function bubbleSort casts the size of the vector to an int. If the vector size exceeds the maximum value of an int, the cast will result in undefined behavior due to signed integer overflow. Since the rule forbids changing runtime code, adding a clear documentation comment about this risk is the appropriate action. No other concrete bugs were found to be fixed strictly under the provided constraints.
 #include <iostream>
 #include <vector>
 #include <utility>
