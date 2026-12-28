@@ -1,4 +1,4 @@
-// [Cadence Suggestion] Added explicit Doxygen precondition documentation to binarySearch to clarify that the input vector must be sorted in ascending order, reducing the risk of misuse and API misunderstanding.
+// [Cadence Suggestion] Added explicit Doxygen precondition documentation to the `binarySearch` function signature to clarify that the input vector must be sorted in ascending order, reducing the risk of misuse and API misunderstanding.
 // Why: The function lacked a formal interface-level documentation specifying the mandatory precondition that the input array must be sorted. While the logic handles unsorted inputs by returning incorrect results (silently), there was no explicit contractual warning at the function definition, which is a maintainability risk for API consumers.
 
 Re-evaluating for a *concrete* bug: 
