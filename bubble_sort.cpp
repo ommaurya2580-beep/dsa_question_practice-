@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation notes regarding potential integer overflow in loop counters and unhandled memory allocation exceptions, without modifying runtime logic.
-// Why: The code casts `values.size()` (size_t) to `int`. While the current `main` function limits input size via `int n`, the `bubbleSort` function is a public utility that could be called with larger vectors, leading to undefined behavior due to signed integer overflow. Additionally, `vector<int> values(n)` can throw `std::bad_alloc` for large `n`, which is currently unhandled. Per the strict guardrail, these are documented as review notes rather than fixed in code.
+// [Cadence Suggestion] No static bugs found in bubble_sort.cpp
+// Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
 #include <iostream>
 #include <vector>
 #include <utility>
