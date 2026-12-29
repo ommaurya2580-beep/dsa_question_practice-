@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Documented integer overflow risks and memory edge cases without modifying runtime code.
-// Why: Per strict instructions to avoid runtime code modifications and only provide helpful review comments or documentation notes, we documented the edge-case risks associated with casting vector.size() to a signed integer without altering any executable instructions.
+// [Cadence Suggestion] Added documentation notes regarding potential integer overflow in loop counters and unhandled memory allocation exceptions, without modifying runtime logic.
+// Why: The code casts `values.size()` (size_t) to `int`. While the current `main` function limits input size via `int n`, the `bubbleSort` function is a public utility that could be called with larger vectors, leading to undefined behavior due to signed integer overflow. Additionally, `vector<int> values(n)` can throw `std::bad_alloc` for large `n`, which is currently unhandled. Per the strict guardrail, these are documented as review notes rather than fixed in code.
 #include <iostream>
 #include <vector>
 #include <utility>
