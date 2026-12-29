@@ -1,3 +1,5 @@
+// [Cadence Suggestion] Added integer overflow prevention for the midpoint calculation and documented performance improvement via vector memory reservation.
+// Why: Calculating the midpoint using `(low + high) / 2` can cause integer overflow if `low` and `high` are very large indices. Additionally, reserving memory for the `temp` vector prevents unnecessary dynamic reallocations during the merge process.
 #include<bits/stdc++.h>
 using namespace std;
 
