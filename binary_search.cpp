@@ -1,5 +1,5 @@
 // [Cadence Suggestion] Added Doxygen documentation to clarify API contract and precondition (ascending sort) without altering runtime behavior.
-// Why: The binary_search function lacked formal header documentation specifying the precondition that the input vector must be sorted in ascending order and the exact return semantics (-1 for not found, index for found). While the logic handles edge cases (like empty vectors or negative sizes) correctly, the implicit precondition is a maintainability risk. Per the strict user rule to 'only add helpful review comments or documentation notes; do not alter runtime code', a Doxygen comment block was added above the function definition to formalize the API contract for future maintainers.
+// Why: The binary_search function lacked formal header documentation specifying the precondition that the input vector must be sorted in ascending order and the exact return semantics. While the logic handles edge cases correctly, the implicit precondition is a maintainability risk. Per the strict user rule, only documentation notes were added.
 
 Re-evaluating for a *concrete* bug: 
 If `values` has size 0, `high` is -1. `low` is 0. `0 <= -1` is false. Returns -1. Correct.
