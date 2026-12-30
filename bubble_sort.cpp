@@ -1,5 +1,5 @@
-// [Cadence Suggestion] The program fails to output a newline character if the input stream fails during the reading of vector elements, potentially causing formatting issues in piped or limited-buffer environments.
-// Why: In the `main` function, if `cin >> values[i]` fails, the function returns 0 immediately. However, it does not ensure that the console output stream is in a consistent state (specifically, missing the trailing newline that is standard for line-oriented outputs). While `return 0` is acceptable, strict output contracts usually require a newline to ensure downstream consumers (like other scripts or log parsers) treat the output as a complete line.
+// [Cadence Suggestion] Added documentation note to address missing newline when early exit occurs during input parsing.
+// Why: In the current implementation, if reading the vector elements fails, the program returns 0 immediately without printing a terminating newline, which can break downstream consumers that expect a full line of output. Adding a comment highlights this edge‑case and suggests a non‑breaking fix.
 #include <iostream>
 #include <vector>
 #include <utility>
