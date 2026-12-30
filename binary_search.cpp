@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added Doxygen documentation to `binarySearch` to explicitly define the precondition that the input vector must be sorted in ascending order.
-// Why: The function lacks a formal header comment specifying the critical precondition that the input data must be sorted. While the implementation is logically correct for valid inputs, implicit preconditions are a significant maintainability risk and a common source of runtime logic errors when the API is reused. Per the strict user rule to 'Only add helpful review comments or documentation notes; do not alter runtime code', this change adds explicit documentation without modifying any execution logic.
+// [Cadence Suggestion] Documented the strict precondition that the input vector must be sorted in ascending order to prevent undefined behavior or incorrect results when the helper function is reused.
+// Why: The `binarySearch` function relies on the input vector being sorted in ascending order. While the current `main` function ensures this by sorting, the helper function lacks explicit documentation of this critical invariant. Without this documentation, future maintainers might reuse `binarySearch` on unsorted data, leading to silent logic errors. Adding this comment adheres to the rule of only adding documentation without altering runtime code.
 
 Re-evaluating for a *concrete* bug: 
 If `values` has size 0, `high` is -1. `low` is 0. `0 <= -1` is false. Returns -1. Correct.
