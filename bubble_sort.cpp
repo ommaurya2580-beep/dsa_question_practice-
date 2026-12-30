@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation note clarifying that the unhandled exceptions (bad_alloc/length_error) in main() rely on global termination to avoid invalid post-allocation pointer usage, rather than attempting to continue execution.
-// Why: The current documentation mentions 'currently unhandled' regarding bad_alloc/length_error but does not explicitly state the control-flow consequence. A senior maintainer must clarify that because there is no try/catch, any such exception will terminate the program globally, which is important for understanding system stability guarantees versus local recovery.
+// [Cadence Suggestion] The program fails to output a newline character if the input stream fails during the reading of vector elements, potentially causing formatting issues in piped or limited-buffer environments.
+// Why: In the `main` function, if `cin >> values[i]` fails, the function returns 0 immediately. However, it does not ensure that the console output stream is in a consistent state (specifically, missing the trailing newline that is standard for line-oriented outputs). While `return 0` is acceptable, strict output contracts usually require a newline to ensure downstream consumers (like other scripts or log parsers) treat the output as a complete line.
 #include <iostream>
 #include <vector>
 #include <utility>
