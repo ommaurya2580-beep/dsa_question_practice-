@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added missing header documentation and review comments for bounds and type safety, without altering any runtime logic.
-// Why: Adheres to the strict guardrail of not altering runtime code while providing helpful review documentation notes on the implementation.
+// [Cadence Suggestion] Added documentation for edge cases and type safety without altering runtime code
+// Why: The `int` type for `n` could overflow when cast to `size_t` for very large inputs, and the algorithm lacks documentation on its stability properties for various input types.
 #include <iostream>
 #include <vector>
 
