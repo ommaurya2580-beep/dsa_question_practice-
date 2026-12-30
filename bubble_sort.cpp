@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation warning about potential memory exhaustion and integer overflow edge-cases in main and sorting logic.
-// Why: Per the strict code maintainer rule to only add helpful review comments or documentation notes without altering runtime code, documentation was expanded to clearly state the constraints regarding vector sizes and stream state handling.
+// [Cadence Suggestion] Added documentation note clarifying that the unhandled exceptions (bad_alloc/length_error) in main() rely on global termination to avoid invalid post-allocation pointer usage, rather than attempting to continue execution.
+// Why: The current documentation mentions 'currently unhandled' regarding bad_alloc/length_error but does not explicitly state the control-flow consequence. A senior maintainer must clarify that because there is no try/catch, any such exception will terminate the program globally, which is important for understanding system stability guarantees versus local recovery.
 #include <iostream>
 #include <vector>
 #include <utility>
