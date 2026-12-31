@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added a documentation comment regarding the sorting precondition on the `binarySearch` function signature.
-// Why: The binary search algorithm strictly requires the input array to be sorted in ascending order. Without explicit documentation directly on the helper function, future maintainers or consumers of this function might invoke it with unsorted data, causing silent logic errors.
+// [Cadence Suggestion] Identified missing documentation for a critical precondition (sorted input) on the `binarySearch` function signature. Added a Doxygen-style comment to warn maintainers and API consumers that the input array must be sorted in ascending order, preventing silent logic errors if the function is reused in unsorted contexts.
+// Why: The `binarySearch` function strictly requires a sorted array to function correctly. While the input in `main` is sorted, the function itself lacks explicit documentation enforcing this precondition. This poses a risk if the function is refactored or reused elsewhere where the input might not be sorted. Adding this documentation without altering runtime code aligns with the strict instruction to only add helpful review notes.
 
 Re-evaluating for a *concrete* bug: 
 If `values` has size 0, `high` is -1. `low` is 0. `0 <= -1` is false. Returns -1. Correct.
