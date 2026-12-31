@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation note to address missing newline when early exit occurs during input parsing.
-// Why: In the current implementation, if reading the vector elements fails, the program returns 0 immediately without printing a terminating newline, which can break downstream consumers that expect a full line of output. Adding a comment highlights this edge‑case and suggests a non‑breaking fix.
+// [Cadence Suggestion] Added a documentation note about potential allocation failure when constructing the input vector.
+// Why: `vector<int> values(n);` can throw `std::bad_alloc` or `std::length_error` if `n` is extremely large, causing the program to terminate abruptly without a clear message.
 #include <iostream>
 #include <vector>
 #include <utility>
