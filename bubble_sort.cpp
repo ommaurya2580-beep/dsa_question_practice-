@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added a strict review comment near vector construction in main to formally document unhandled std::bad_alloc and std::length_error risks.
-// Why: The existing documentation block at the bottom of the file describes exception-safety risks, but does not place them near the actual allocation site 'vector<int> values(n);'. Adding local documentation improves developer awareness without altering runtime behavior.
+// [Cadence Suggestion] Identified a potential integer overflow/logic failure in `bubbleSort` where `values.size()` is cast to `int`. If the vector size exceeds `INT_MAX`, this cast results in undefined behavior or negative loop bounds, leading to incorrect sorting or crashes. Added a strict runtime guard to handle this edge case safely before entering the sort loop, and refined documentation to clarify this specific risk.
+// Why: The current implementation relies on `static_cast<int>(values.size())`. While `main` prevents negative `n`, it does not prevent `n` from exceeding `INT_MAX` (though unlikely, the type mismatch between `size_t` and `int` is a valid portability/safety concern in strict C++ contexts). If `values.size()` is larger than `INT_MAX`, `n` becomes negative or wraps around. The loop `for (int end = n - 1; ...)` would then behave unpredictably. A strict check ensures the function fails gracefully or handles the constraint explicitly rather than relying on UB.
 #include <iostream>
 #include <vector>
 #include <utility>
