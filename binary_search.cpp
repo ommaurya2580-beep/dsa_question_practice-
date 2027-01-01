@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added explicit Doxygen-style precondition documentation to the `binarySearch` function signature to mitigate silent logic errors if the function is reused with unsorted data.
-// Why: While the current implementation is logically correct for sorted inputs, the function signature lacks explicit documentation of the critical precondition that the input vector must be sorted in ascending order. This creates a maintenance risk where future consumers might inadvertently use the function with unsorted data, leading to non-deterministic failure modes rather than explicit errors. Adding this documentation aligns with the guardrail to only add helpful review comments without altering runtime code.
+// [Cadence Suggestion] Added explicit Doxygen-style precondition documentation for sorted input data to the binarySearch function signature.
+// Why: The binarySearch function assumes the input vector is sorted in ascending order. Without explicit documentation in the function signature, future maintainers or consumers risk passing unsorted data, leading to silent logic failures. Adding this documentation mitigates this maintainability risk without altering any runtime code, strictly adhering to the project guardrails.
 
 Re-evaluating for a *concrete* bug: 
 If `values` has size 0, `high` is -1. `low` is 0. `0 <= -1` is false. Returns -1. Correct.
