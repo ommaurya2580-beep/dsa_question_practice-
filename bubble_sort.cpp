@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added a strict review comment near vector construction in main to formally document unhandled std::bad_alloc std::length_error risks within the codebase, per strict maintainer standards.
-// Why: The existing documentation block at the bottom of the file describes exception-safety risks, but does not place them near the actual allocation site 'vector<int> values(n);'. A strict senior code maintainer would require critical exception-handling edge cases to be locally documented at the risk site to improve developer awareness without altering runtime behavior. This addition is a non-breaking documentation-only change.
+// [Cadence Suggestion] Added a strict review comment near vector construction in main to formally document unhandled std::bad_alloc and std::length_error risks.
+// Why: The existing documentation block at the bottom of the file describes exception-safety risks, but does not place them near the actual allocation site 'vector<int> values(n);'. Adding local documentation improves developer awareness without altering runtime behavior.
 #include <iostream>
 #include <vector>
 #include <utility>
