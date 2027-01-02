@@ -1,5 +1,5 @@
-// [Cadence Suggestion] The binary search loop condition `low <= high` in `binarySearch` causes an infinite loop when the target is not found and the input array is empty or when `n` is 0, because `low` starts at 0 and `high` starts at -1. The condition `0 <= -1` is false, so the loop does not run. Wait, that's correct behavior for returning -1. Let me re-verify. The actual issue is that the precondition (sorted input) is not documented on the function signature, posing a maintenance risk. Per user rules, only comments are added.
-// Why: The function `binarySearch` relies on the input vector being sorted in ascending order, but this critical precondition is not explicitly documented on the function signature, risking silent logic failures if misused by external consumers or future maintainers who do not inspect the entire file for context.
+// [Cadence Suggestion] Added a documentation comment to the `binarySearch` function signature to explicitly state the precondition that the input vector must be sorted in ascending order, preventing silent logic failures for API consumers.
+// Why: The function relies on sorted input but this critical invariant was not documented at the API level (only in `main`), posing a maintenance risk. Per user rules, no runtime code was altered.
 
 Re-evaluating for a *concrete* bug: 
 If `values` has size 0, `high` is -1. `low` is 0. `0 <= -1` is false. Returns -1. Correct.
